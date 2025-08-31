@@ -1,4 +1,3 @@
-debug = input("debug?")
 import random
 perm_deck = [
     {"name": "Ace of Hearts", "value": 11},
@@ -60,27 +59,30 @@ perm_deck = [
 deck= perm_deck
 
 #player's first card
-Pcard1 = random.choice(deck)
-deck.remove(Pcard1)
-print(f"Your first card is {Pcard1["name"]}")
+pcard1 = random.choice(deck)
+deck.remove(pcard1)
+print(f"Your first card is {pcard1["name"]}")
 
 #dealer's first card
-Dcard1 = random.choice(deck)
-deck.remove(Dcard1)
-print(f"The dealer's first card is {Dcard1["name"]}")
+dcard1 = random.choice(deck)
+deck.remove(dcard1)
+print(f"The dealer's first card is {dcard1["name"]}")
 
 #player's second card
 deck= perm_deck
-Pcard2 = random.choice(deck)
-deck.remove(Pcard2)
-print(f"Your second card is {Pcard2["name"]}")
+pcard2 = random.choice(deck)
+deck.remove(pcard2)
+print(f"Your second card is {pcard2["name"]}")
 
 #dealer's second card
 deck= perm_deck
-Dcard2 = random.choice(deck)
-deck.remove(Dcard2)
+dcard2 = random.choice(deck)
+deck.remove(dcard2)
 print("")
 print("The dealer has drawn his second card.")
+#points
+dpoints = dcard1["value"] + dcard2["value"]
+ppoints = pcard1["value"] + pcard2["value"]
 #actions
 print("Select action.")
 print("")
@@ -89,7 +91,21 @@ print("2: Draw")
 print("3: View cards")
 action = input()
 if action == 3:
-    print(f"Your first card is {Pcard1["name"]}")
-    print(f"The dealer's first card is {Dcard1["name"]}")
-    print(f"Your second card is {Pcard2["name"]}")
+    print(f"Your first card is {pcard1["name"]}")
+    print(f"The dealer's first card is {dcard1["name"]}")
+    print(f"Your second card is {pcard2["name"]}")
     print("The dealer has drawn his second card.")
+elif action == 2:
+    if dpoints > ppoints:
+        print(f"You lost! The dealer won with {dpoints}!")
+    elif ppoints >= dpoints:
+        if dpoints < 18:
+            dcardplus = random.choice(deck)
+            deck.remove(dcardplus)
+            dpoints += dcardplus["value"]
+            if ppoints > dpoints:
+                print(f"You won! You won with {ppoints}, the dealer had {dpoints}!")
+            else:
+                print(f"You lost! The dealer won with {ppoints}, the dealer has {dpoints}.")
+        else:
+            print(f"You won! You won with {ppoints}, the dealer had {dpoints}!")
